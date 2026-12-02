@@ -1,9 +1,11 @@
 # RepartoAgua-Demo
 
-Demo interactiva de la plataforma de reparto para distribuidoras de agua y soda.
-Todo está en un solo archivo: `index.html` (abrir en el navegador, no necesita servidor).
+Demo interactiva de la plataforma de reparto para distribuidoras de agua y soda (Pilar, zona norte).
+Todo está en un solo archivo: `index.html`. Se abre en el navegador y no necesita servidor.
 
-Incluye tres vistas sincronizadas con reloj simulado: app del cliente (con "Pedir más" y saldo de envases),
-app del chofer y panel central de operación (KPIs, flota, mapa, próximas paradas, actividad y hoja de ruta).
+- Una vista a la vez: panel central, app del cliente (con "Pedir más" y saldo de envases) y app del chofer.
+- Panel central con módulos navegables: operación en vivo, pedidos, clientes, flota y recorridos, envases, reportes y ajustes.
+- Mapa real (OpenStreetMap con teselas de CARTO, Leaflet embebido). Las direcciones se ajustan a calles reales de Del Viso y Pilar
+  y los recorridos siguen las calles con el servicio público de OSRM. Si ese servicio no responde, la demo sigue funcionando con trazos rectos.
 
-Los nombres, direcciones, pedidos y montos son ficticios.
+Los nombres de clientes, pedidos y montos son ficticios.
