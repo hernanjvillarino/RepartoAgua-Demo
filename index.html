@@ -975,7 +975,7 @@ tr.click{cursor:pointer}tr.sel td{background:light-dark(#EAF6FD,#12324A)!importa
       </div>
     </div></div></div>
 </div>
-<p class="foot">Los nombres de clientes, pedidos y montos son ficticios. Las direcciones son calles reales de Del Viso y Pilar elegidas al azar, y los recorridos siguen las calles. Mapa © OpenStreetMap y CARTO, rutas por OSRM.</p>
+<p class="foot">Los nombres de clientes, pedidos y montos son ficticios. Las direcciones son calles reales de Del Viso y Pilar elegidas al azar, y los recorridos siguen las calles. Mapa © Esri y OpenStreetMap, rutas por OSRM.</p>
 <div class="load" id="load"><i></i>Cargando mapa y calles reales…</div>
 <script>/* Leaflet 1.9.4 · BSD-2-Clause · https://leafletjs.com */
 /* @preserve
@@ -1157,15 +1157,20 @@ function other(){const t=S.t;let p=DEPOT.p,ph='En el depósito',km=0,done=0,next
   km+=L.km;p=L.g[L.g.length-1];ph='Terminó'}
  return{p,ph,km,done,next,end:OT.end}}
 
-// ---------- mapas reales (Leaflet + teselas CARTO sobre OpenStreetMap)
+// ---------- mapas reales (Leaflet sobre Esri / OpenStreetMap)
 const TRUCK_SVG='<svg viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l3 3v4h-7"/><circle cx="6" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>';
 const dIcon=(html,sz)=>L.divIcon({className:'',html,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]});
 const tIcon=(c,lab)=>L.divIcon({className:'',html:`<div class="tk"><i style="background:${c}">${TRUCK_SVG}</i>${lab?`<b>${lab}</b>`:''}</div>`,iconSize:[30,30],iconAnchor:[15,15]});
 const MAPS={};
+// fondo del mapa: Esri World Street Map (no pide clave); si falla, OpenStreetMap
+const TILES=[['https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:18,maxZoom:19,attribution:'Mapa © Esri, HERE, Garmin · datos © OpenStreetMap'}],['https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}]];
+let tileIx=0;
+function addTiles(m){let err=0;const t=L.tileLayer(TILES[tileIx][0],TILES[tileIx][1]).addTo(m);
+ t.on('tileerror',()=>{if(++err===4&&tileIx<TILES.length-1){tileIx++;m.removeLayer(t);addTiles(m)}})}
 function mkMap(id,o){const el=document.getElementById(id);
  const m=L.map(el,{zoomControl:!!o.zoom,scrollWheelZoom:false,attributionControl:true,zoomSnap:.25});
  m.attributionControl.setPrefix(false);
- L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© OpenStreetMap · © CARTO'}).addTo(m);
+ addTiles(m);
  const V={id,m,o,mk:{},key:{}};
  V.dep=L.marker(DEPOT.p,{icon:dIcon('<div class="dep"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12M9 21v-6h6v6"/></svg></div>',26),zIndexOffset:-100}).addTo(m).bindTooltip(DEPOT.n);
  if(o.other){V.oLine=L.polyline(OT.legs.flatMap(l=>l.g),{color:OTHER.c,weight:4,opacity:.5}).addTo(m);
