@@ -699,7 +699,23 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .tabs button{min-height:40px;padding:0 16px;border-radius:20px;font-weight:600;font-size:14px;color:var(--mut);border:1.5px solid var(--line)}
 .tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .stage{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:16px max(3vw,16px) 40px;align-items:start}
-.stage[data-v=cliente] .col:not(.c-cli),.stage[data-v=chofer] .col:not(.c-drv),.stage[data-v=central] .col:not(.c-cen){display:none}
+.stage[data-v=cliente] .col:not(.c-cli),.stage[data-v=chofer] .col:not(.c-drv),.stage[data-v=central] .col:not(.c-cen),.stage[data-v=pedido] .col:not(.c-ped){display:none}
+.modes{display:flex;gap:10px;padding:16px max(3vw,16px) 0;flex-wrap:wrap}
+.modes button{flex:1;min-width:240px;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:11px 16px;background:var(--card);color:var(--ink)}
+.modes button b{display:block;font-size:15.5px}.modes button span{font-size:12.5px;color:var(--mut)}
+.modes button.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:light-dark(#E6F5FC,#12324A)}
+body[data-mode=pedido] .ctl,body[data-mode=pedido] #tabs{display:none}
+.opt.on{border-color:var(--blue);background:#E9F6FD;box-shadow:inset 0 0 0 1px var(--blue)}
+.npst{display:flex;gap:4px;margin:8px 0 2px}.npst i{flex:1;height:4px;border-radius:2px;background:#E1E8F0}.npst i.on{background:var(--blue)}
+.npbar{position:sticky;bottom:-16px;margin:12px -16px -16px;padding:10px 16px 14px;background:#fff;border-top:1px solid #E1E8F0;font-size:13px}
+.npl{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:5px 0;border-top:1px solid #E6EDF3}.npl:first-child{border-top:0}
+.npl.tot{font-weight:800;font-size:14px}
+.rcv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:18px;box-shadow:0 8px 24px -12px rgba(11,37,69,.2)}
+.rcv h4{margin:0 0 4px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}.rcv .big{font-size:16px;font-weight:800;margin:2px 0}
+.rcv .btn{margin-top:12px}
+.pgc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;padding:0 16px 14px}
+.pgc>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}.pgc b{font-size:14px}.pgc .who{font-size:12px;color:var(--mut);margin-top:2px}
+.newtag{display:inline-block;background:var(--org);color:#fff;font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:1px}
 .solo{display:flex;gap:40px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
 .aside{max-width:340px;padding-top:40px}
 .aside h3{margin:0 0 6px;font-size:22px;letter-spacing:-.02em}.aside p{margin:0 0 14px;color:var(--mut);font-size:14px}
@@ -856,7 +872,7 @@ td.n{color:var(--mut);font-weight:700;font-variant-numeric:tabular-nums;width:28
 .envd{margin-top:8px;background:#0F1B2B;border-radius:10px;padding:8px 10px;font-size:12.5px}.envd small{display:block;color:#8DA2B5;font-size:11px}
 .foot{padding:0 max(3vw,16px) 30px;font-size:12.5px;color:var(--mut)}
 @media(min-width:900px){.ctl{position:sticky;top:0}}
-@media(max-width:600px){.clock{font-size:24px}.phone{width:min(310px,92vw)}}
+@media(max-width:600px){.clock{font-size:24px}.phone{width:min(400px,100%);height:auto;border-radius:30px}.scr{height:auto;overflow:clip;border-radius:24px}.ui{overflow:visible;flex:none}.solo{gap:18px}.solo>div{width:100%}.pick{max-width:none}.aside{padding-top:0}.feed{overflow:visible;flex:none;min-height:0}.feed>:nth-child(n+9){display:none}}
 
 /* mapas reales */
 .leaflet-container{font:inherit;background:#E8ECEF}
@@ -909,12 +925,13 @@ tr.click{cursor:pointer}tr.sel td{background:light-dark(#EAF6FD,#12324A)!importa
 <body>
 <div class="top">
   <div class="logo"><svg width="30" height="30" viewBox="0 0 64 64"><path d="M32 4a20 20 0 0 1 20 20c0 15-20 36-20 36S12 39 12 24A20 20 0 0 1 32 4z" fill="#FF8A3D"/><circle cx="32" cy="24" r="12" fill="#fff"/><path d="M32 17v8l6 4" fill="none" stroke="#0B2545" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Plataforma</b> de reparto</span></div>
-  <p>Demo en vivo para una distribuidora de agua y soda de Del Viso y Pilar (Distribuidora La Cascada es ficticia). Mirá el panel de la central, entrá como cliente para reprogramar o pedir más, y seguí el camión desde la app del chofer.</p>
+  <p>Demo en vivo para una distribuidora de agua y soda de Del Viso y Pilar (Distribuidora La Cascada es ficticia). Primero hacé un pedido como cliente y mirá cómo lo recibe la distribuidora. Después pasá al reparto en vivo: el panel de la central, la app del cliente para reprogramar y la app del chofer.</p>
 </div>
+<div class="modes" id="modes"><button data-m="pedido" class="on"><b>1 · Hacer un pedido</b><span>Como cliente: elegí bidones, soda y entrega</span></button><button data-m="reparto"><b>2 · Ver el reparto en vivo</b><span>Panel de la central, app del cliente y app del chofer</span></button></div>
 <div class="ctl">
   <div class="clock" id="clock">13:00<small>Martes 1/12 · reparto tarde</small></div>
   <button class="play" id="play">Pausar</button>
-  <div class="seg" id="speed"><button data-s="0.5">×30</button><button data-s="1" class="on">×60</button><button data-s="3">×180</button></div>
+  <div class="seg" id="speed"><button data-s="0.5" class="on">×30</button><button data-s="1">×60</button><button data-s="3">×180</button></div>
   <button class="ghost" id="auto">Chofer automático: sí</button>
   <button class="ghost" id="reset">Reiniciar</button>
   <div class="scen"><span>Probar:</span>
@@ -932,6 +949,11 @@ tr.click{cursor:pointer}tr.sel td{background:light-dark(#EAF6FD,#12324A)!importa
       <div class="phone"><div class="scr"><div class="sb"><span id="cTime">13:00</span><span>5G ▮▮▮</span></div><div class="pmap" id="cMap"></div><div class="ui" id="cUi"></div></div></div></div>
     <div class="aside"><h3>Lo que ve el cliente</h3><p>Cada cliente sigue su pedido en vivo desde el celular, sin llamar a la distribuidora.</p>
       <ol><li>Mirá cuánto falta y la ventana estimada de llegada.</li><li>Tocá <b>No voy a estar</b> para reprogramar: la ruta del camión se recalcula sola.</li><li>Declará los bidones y cajones vacíos que vas a devolver.</li><li>Usá <b>Pedir más</b> para sumar productos hoy o pedir para mañana.</li></ol></div>
+  </div></div>
+  <div class="col c-ped"><div class="solo">
+    <div><div class="colh">Hacer un pedido <span>Pedir como:</span></div><div class="pick" id="nPick"></div>
+      <div class="phone"><div class="scr"><div class="sb"><span id="nTime">13:00</span><span>5G ▮▮▮</span></div><div class="ui" id="nUi"></div></div></div></div>
+    <div class="aside" id="nAside"></div>
   </div></div>
   <div class="col c-drv drv"><div class="solo">
     <div><div class="colh">App del chofer <span>Marcos · Camión 03</span></div>
@@ -1070,12 +1092,23 @@ function along(g,c,f){const L=c[c.length-1]*Math.min(1,Math.max(0,f));let i=1;wh
 
 // ---------- simulación
 let S,lastReal=performance.now();
+// celular: mientras el usuario toca o desplaza la pantalla no se reescribe el DOM (la simulación sigue)
+const TOUCH=matchMedia('(pointer:coarse)').matches;
+let touching=false,quietAt=0,downMouse=false,lastPaint=0;
+const busy=()=>touching||performance.now()<quietAt;
+addEventListener('touchstart',()=>{touching=true},{passive:true,capture:true});
+addEventListener('touchend',e=>{if(!e.touches.length){touching=false;quietAt=performance.now()+350}},{passive:true,capture:true});
+addEventListener('touchcancel',()=>{touching=false;quietAt=performance.now()+350},{passive:true,capture:true});
+document.addEventListener('scroll',()=>{quietAt=performance.now()+250},{passive:true,capture:true});
+const setTxt=(el,t)=>{if(el&&el.textContent!==t)el.textContent=t};
+const setData=(el,k,v)=>{if(el&&el.dataset[k]!==v)el.dataset[k]=v};
+function topOfPhone(id){const el=document.getElementById(id);if(!el)return;el.scrollTop=0;const ph=el.closest('.phone');if(ph){const r=ph.getBoundingClientRect();if(r.top<0)scrollBy({top:r.top-12})}}
 const byId=id=>S.stops.find(s=>s.id===id);
 function mkStop(c){return{...c,q:{...c.o},o:ENVOF(c.o),it:itemTxt(c),payT:payTxt(c),w:[c.w[0]*60,c.w[1]*60],status:'pend',msgs:[],eta:null,done:null,note:'',sal:{b:c.env[0],s:c.env[1]},dev:{b:c.env[2],s:c.env[3]},rec:null,got:null}}
 function init(){
  const st=CLIENTS.map(mkStop);
- S={t:13*60,run:S?S.run:true,speed:S?S.speed:1,auto:true,truck:[...DEPOT.p],at:'D',leg:null,phase:'driving',serve:0,odo:0,stops:st,plan:[],feed:[],appr:[],alert:null,sheet:false,client:2,
-  view:S?S.view:'central',mod:S?S.mod:'live',saved:{km:0,min:0},empty:{b:0,s:0},cedit:null,ord:null,tf:'all',sent20:{},urgentAdded:false,lastHtml:{},planVer:0,cq:'',csel:1,pt:'hoy',envLog:[],
+ S={t:13*60,run:S?S.run:true,speed:S?S.speed:0.5,auto:true,truck:[...DEPOT.p],at:'D',leg:null,phase:'driving',serve:0,odo:0,stops:st,plan:[],feed:[],appr:[],alert:null,sheet:false,client:2,
+  view:S?S.view:'pedido',mode:S?S.mode:'pedido',rview:S?S.rview:'central',mod:S?S.mod:'live',saved:{km:0,min:0},empty:{b:0,s:0},cedit:null,ord:null,tf:'all',sent20:{},urgentAdded:false,lastHtml:{},planVer:0,cq:'',csel:1,pt:'hoy',envLog:[],np:npNew(2),newOrders:[],prog:false,seen:0,
   notif:S?S.notif:{eta:true,rep:true,wa:true,mail:false,low:true}};
  buildOther();
  S.plan=optimize(st.map(s=>s.id));S.planVer++;
@@ -1168,7 +1201,7 @@ let tileIx=0;
 function addTiles(m){let err=0;const t=L.tileLayer(TILES[tileIx][0],TILES[tileIx][1]).addTo(m);
  t.on('tileerror',()=>{if(++err===4&&tileIx<TILES.length-1){tileIx++;m.removeLayer(t);addTiles(m)}})}
 function mkMap(id,o){const el=document.getElementById(id);
- const m=L.map(el,{zoomControl:!!o.zoom,scrollWheelZoom:false,attributionControl:true,zoomSnap:.25});
+ const m=L.map(el,{zoomControl:!!o.zoom,scrollWheelZoom:false,dragging:!TOUCH,tap:false,attributionControl:true,zoomSnap:.25});
  m.attributionControl.setPrefix(false);
  addTiles(m);
  const V={id,m,o,mk:{},key:{}};
@@ -1266,6 +1299,55 @@ function driverUi(){const done=S.stops.filter(s=>s.status==='done').length,tot=S
  const gone=S.stops.filter(q=>q.status!=='pend');if(gone.length)h+=`<div class="lbl">RESUELTAS</div>`+gone.map(q=>`<div class="sl gone"><em>${q.status==='done'?'✓':'✕'}</em><div>${q.n}<small>${ST[q.status][0]}${q.status==='rep'?' · mañana':''}${q.status==='done'?' · ↩ '+fs(q.got):''}</small></div><span class="t">${q.done?hm(q.done):''}</span></div>`).join('');return h}
 function pickUi(){return PICK.map(id=>byId(id)).map(s=>{const c={pend:'#13A3E0',done:'#12B886',rep:'#FF8A3D',abs:'#E5484D'}[s.status];return `<button data-act="pick" data-id="${s.id}" class="${s.id===S.client?'on':''}"><i class="dot" style="background:${c}"></i>${s.n}</button>`}).join('')}
 
+// ---------- hacer un pedido (app del cliente) → lo recibe la distribuidora para mañana
+const NPICK=[2,3,7];
+const NMAX={b20:12,b12:12,caj:10,pack:10};
+const NCATS=[['Agua',['b20','b12','pack']],['Soda',['caj']]];
+const NSUB={b20:'Retornable · devolvés el vacío',b12:'Retornable · devolvés el vacío',caj:'6 sifones retornables',pack:'Descartable · no hay que devolver'};
+const NOTRA={a:'Av. Tratado del Pilar 1250',z:'Pilar'};
+const truckOfZ=z=>z==='Pilar'?'C01':'C03';
+function npNew(id){const c=CLIENTS.find(x=>x.id===id);return{who:id,q:{},step:'cat',fr:'13–17',dir:'casa',rec:'yo',freq:'una',pay:c?c.pay:'Mercado Pago'}}
+function npCalc(np){const q=np.q,sub=ordTot(q),env=ENVOF(q),envio=sub&&sub<10000?1500:0,u=PROD.reduce((a,p)=>a+(q[p[0]]||0),0);
+ return{sub,env,envio,tot:sub+envio,u,cnt:PROD.filter(p=>q[p[0]]).length,z:np.dir==='casa'?'Del Viso':NOTRA.z}}
+const npOpt=(k,v,t,sub)=>`<button class="opt${S.np[k]===v?' on':''}" data-act="npset" data-k="${k}" data-o="${v}"><b>${t}</b>${sub?`<span>${sub}</span>`:''}</button>`;
+function newUi(){const np=S.np,s=byId(np.who),c=npCalc(np),stp=['cat','ent','res','ok'].indexOf(np.step);
+ let h=`<p class="sub">Distribuidora La Cascada · ${first(s.n)}</p><p class="h1">${['Elegí tus productos','Datos de entrega','Revisá tu pedido','¡Pedido enviado!'][stp]}</p><div class="npst">${[0,1,2].map(i=>`<i class="${i<=stp?'on':''}"></i>`).join('')}</div>`;
+ if(np.step==='cat'){
+  h+=`<button class="opt" data-act="nprep"><b>↻ Repetir mi último pedido</b><span>${ordTxt(s.q)}</span></button>`;
+  h+=NCATS.map(([t,ks])=>`<div class="lbl">${t.toUpperCase()}</div>`+ks.map(k=>{const p=PROD.find(x=>x[0]===k);return `<div class="row" style="margin-top:7px;font-size:13px"><span>${p[1]}<small style="display:block;color:#5E6E82;font-size:11px">${money(p[2])} · ${NSUB[k]}</small></span>${step2('npq',k,np.q[k]||0,NMAX[k])}</div>`}).join('')).join('');
+  if(s.sal.b||s.sal.s)h+=`<div class="note n-info" style="margin-top:12px">Tenés en tu casa ${fe(s.sal)} de la distribuidora. Dejalos vacíos a mano y el chofer los retira al entregar.</div>`;
+  h+=c.cnt?`<div class="npbar"><div class="row"><span>${c.u} ${c.u===1?'unidad':'unidades'}</span><b>${money(c.sub)}</b></div><button class="btn b-blue" data-act="npgo" data-o="ent">Continuar</button></div>`:`<div class="note n-info">Sumá productos con + y −.</div>`}
+ else if(np.step==='ent'){
+  h+=`<div class="lbl">ENTREGAR EN</div>${npOpt('dir','casa','Mi casa',addr(s)+', '+s.l)}${npOpt('dir','otra','Otra dirección',NOTRA.a+', '+NOTRA.z)}`;
+  h+=`<div class="lbl">DÍA</div><div class="card" style="margin-top:0;font-size:13px"><b>Mañana, miércoles 2/12</b><div class="sub">Los pedidos que entran hasta las 20 h salen al día siguiente.</div></div>`;
+  h+=`<div class="lbl">FRANJA</div>${npOpt('fr','13–17','De 13 a 17 h','')}${npOpt('fr','16–20','De 16 a 20 h','')}`;
+  h+=`<div class="lbl">FRECUENCIA</div>${npOpt('freq','una','Solo esta vez','')}${npOpt('freq','sem','Todas las semanas','Abono: el mismo pedido cada miércoles, lo pausás cuando quieras')}`;
+  h+=`<div class="lbl">QUIÉN RECIBE</div>${npOpt('rec','yo',first(s.n),'Te avisamos por WhatsApp cuando el camión está cerca')}${npOpt('rec','port','Portería o un vecino','Dejamos el aviso con el nombre de quien recibe')}`;
+  h+=`<div class="lbl">PAGO</div>${['Mercado Pago','Transferencia','Efectivo',...(s.pay==='Cuenta corriente'?['Cuenta corriente']:[])].map(v=>npOpt('pay',v,v==='Efectivo'?'Efectivo al recibir':v,v==='Cuenta corriente'?'Se suma a tu cuenta del mes':'')).join('')}`;
+  h+=`<button class="btn b-blue" data-act="npgo" data-o="res">Revisar pedido</button><button class="btn b-dark" style="background:#EEF2F6;color:#13233A" data-act="npgo" data-o="cat">Volver</button>`}
+ else if(np.step==='res'){
+  h+=`<div class="card">${PROD.filter(p=>np.q[p[0]]).map(p=>`<div class="npl"><span>${np.q[p[0]]} × ${p[1]}</span><b>${money(np.q[p[0]]*p[2])}</b></div>`).join('')}</div>`;
+  h+=`<div class="card" style="margin-top:8px"><div class="npl"><span>Subtotal</span><span>${money(c.sub)}</span></div><div class="npl"><span>Envío</span><span>${c.envio?money(c.envio):'Sin cargo'}</span></div><div class="npl tot"><span>Total</span><span>${money(c.tot)}</span></div></div>`;
+  h+=`<div class="note n-info"><b>Mañana miércoles 2/12, de ${np.fr.replace('–',' a ')} h</b><br>${np.dir==='casa'?addr(s)+', '+s.l:NOTRA.a+', '+NOTRA.z} · ${np.pay==='Efectivo'?'efectivo al recibir':np.pay.toLowerCase()}${np.freq==='sem'?'<br>Abono semanal: se repite cada miércoles':''}${c.env.b||c.env.s?'<br>Tené listos '+fe(c.env)+' vacíos para devolver':''}</div>`;
+  h+=`<button class="btn b-blue" data-act="npok">Confirmar pedido · ${money(c.tot)}</button><button class="btn b-dark" style="background:#EEF2F6;color:#13233A" data-act="npgo" data-o="ent">Volver</button>`}
+ else{const o=S.newOrders.find(x=>x.nro===np.nro);
+  h+=`<div class="note n-ok"><b>Pedido #${o.nro} confirmado.</b> Lo recibió la distribuidora y sale mañana miércoles 2/12, de ${o.fr.replace('–',' a ')} h.</div>`;
+  h+=`<div class="card" style="font-size:12.5px">${ordTxt(o.q)}<div class="row" style="margin-top:6px"><span class="sub">Total</span><b>${money(o.tot)}</b></div></div>`;
+  h+=`<div class="lbl">MENSAJES</div><div class="wa"><i>${o.t}</i><span>Recibimos tu pedido #${o.nro} por ${money(o.tot)}. ¡Gracias!</span></div><div class="wa"><i>${o.t}</i><span>Mañana a las 12:30 te mandamos la ventana estimada de llegada y podés seguir el camión en vivo.</span></div>`;
+  h+=`<button class="btn b-blue" data-act="goped">Ver cómo lo recibe la distribuidora</button><button class="btn b-dark" style="background:#EEF2F6;color:#13233A" data-act="npnew">Hacer otro pedido</button>`}
+ return h}
+function npPick(){return NPICK.map(id=>byId(id)).map(s=>`<button data-act="npwho" data-id="${s.id}" class="${s.id===S.np.who?'on':''}"><i class="dot" style="background:${s.pay==='Cuenta corriente'?'#7C5CFF':'#13A3E0'}"></i>${s.n}</button>`).join('')}
+function nAside(){const o=S.newOrders[0];
+ let h=`<h3>Cómo pide el cliente</h3><p>Desde el celular, a cualquier hora, sin llamar ni mandar audios. El pedido entra directo al panel de la central para armar los recorridos de mañana.</p><ol><li>Elegí bidones de 20 o 12 litros, packs de agua y cajones de soda.</li><li>Indicá la dirección, la franja, si es solo esta vez o un abono semanal, y cómo pagás.</li><li>Revisá el total y los envases a devolver, y confirmá.</li><li>Mirá el pedido en <b>Panel central › Pedidos › Mañana</b>, con el camión asignado.</li></ol>`;
+ if(o)h+=`<div class="rcv"><h4>Recibido en la central · ${o.t}</h4><div class="big">#${o.nro} · ${o.n}</div><div class="sub" style="color:var(--mut);font-size:12.5px">${ordTxt(o.q)}</div><div class="row" style="margin-top:8px;font-size:13px"><span>Camión ${o.truck.slice(1)} · ${o.fr} h${o.freq==='sem'?' · abono semanal':''}</span><b>${money(o.tot)}</b></div>${S.newOrders.length>1?`<div class="sub" style="color:var(--mut);margin-top:4px">${S.newOrders.length} pedidos nuevos desde la app</div>`:''}<button class="btn b-blue" data-act="goped">Verlo en el panel de la central</button></div>`;
+ return h}
+function npConfirm(){const np=S.np,s=byId(np.who),c=npCalc(np),nro=5241+S.newOrders.length,cs=np.dir==='casa';
+ const o={nro,n:s.n,a:cs?addr(s):NOTRA.a,z:cs?s.l:NOTRA.z,q:{...np.q},ch:'App',fr:np.fr,pay:np.pay,tot:c.tot,truck:truckOfZ(c.z),t:hm(S.t),nuevo:true,rec:np.rec,freq:np.freq};
+ S.newOrders.unshift(o);np.step='ok';np.nro=nro;
+ log(null,'Nuevo pedido #'+nro+' desde la app de '+s.n+' para mañana ('+np.fr+' h): '+ordTxt(o.q)+' · '+money(c.tot)+'. '+(S.prog?'Se sumó a la ruta programada del '+o.truck+'.':'Queda para programar.'))}
+function progTomorrow(){if(S.prog)return;S.prog=true;const L=tomorrow(),a=L.filter(o=>o.truck==='C03'),b=L.filter(o=>o.truck==='C01');
+ log(null,'Recorridos del miércoles programados: C03 con '+a.length+' entregas en Del Viso, C01 con '+b.length+' en Pilar Centro.')}
+
 // ---------- panel central · operación en vivo
 const f1=v=>v.toFixed(1).replace('.',',');
 const IC={box:'<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',road:'<path d="M5 21 9 3M19 21 15 3M12 6v2M12 11v2M12 16v2"/>',bot:'<path d="M9 2h6M10 2v3c-3 1-4 3-4 6v9a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-9c0-3-1-5-4-6V2"/>',warn:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/>',cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/>',home:'<path d="M3 11 12 4l9 7v9H3z"/>',truck:'<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'};
@@ -1310,13 +1392,18 @@ function orders(){const ot=other(),r=[];
  S.stops.forEach(s=>r.push({nro:10480+s.id,n:s.n,a:addr(s)+', '+s.l,q:s.q,ch:s.ch,tr:'C03',w:hm(s.w[0])+'–'+hm(s.w[1]),pay:s.pay,st:stKey(s)}));
  C01S.forEach((c,i)=>r.push({nro:10501+i,n:c.n,a:addr(c)+', '+c.l,q:c.o,ch:c.ch,tr:'C01',w:'13:00–18:00',pay:c.pay,st:i<ot.done?'done':i===ot.next?'go':'pend'}));
  return r.sort((a,b)=>a.nro-b.nro)}
-const TOMORROW=[{n:'Graciela Ojeda',q:{b20:2},ch:'Abono semanal',z:'Del Viso'},{n:'Estudio Ramírez',q:{b20:4},ch:'Abono semanal',z:'Del Viso'},{n:'Club Social Pilar',q:{b20:8,caj:2},ch:'Teléfono',z:'Pilar'},{n:'Mónica Ferraro',q:{b12:2},ch:'App',z:'Pilar'},{n:'Escuela N.º 14',q:{b20:6},ch:'Abono semanal',z:'Del Viso'}];
+const TOMORROW=[{nro:5190,n:'Graciela Ojeda',q:{b20:2},ch:'Abono semanal',z:'Del Viso',fr:'13–17'},{nro:5195,n:'Estudio Ramírez',q:{b20:4},ch:'Abono semanal',z:'Del Viso',fr:'13–17'},{nro:5201,n:'Club Social Pilar',q:{b20:8,caj:2},ch:'Teléfono',z:'Pilar',fr:'13–17'},{nro:5206,n:'Mónica Ferraro',q:{b12:2},ch:'App',z:'Pilar',fr:'16–20'},{nro:5212,n:'Escuela N.º 14',q:{b20:6},ch:'Abono semanal',z:'Del Viso',fr:'13–17'}];
+function tomorrow(){const f=o=>({fr:'13–17',...o,truck:o.truck||truckOfZ(o.z),tot:o.tot||ordTot(o.q)});
+ return [...S.newOrders,...S.stops.filter(s=>s.status==='rep').map(s=>({n:s.n,q:s.q,ch:s.ch,z:s.l,note:'Reprogramado hoy'})),...S.stops.filter(s=>s.nextQ).map(s=>({n:s.n,q:s.nextQ,ch:'App',z:s.l,note:'Agregado desde “Pedir más”'})),...TOMORROW].map(f)}
 function pedUi(){const O=orders(),tot=O.reduce((a,o)=>a+ordTot(o.q),0),app=O.filter(o=>o.ch==='App').length;
- const tm=[...S.stops.filter(s=>s.status==='rep').map(s=>({n:s.n,q:s.q,ch:s.ch,z:s.l,note:'Reprogramado hoy'})),...S.stops.filter(s=>s.nextQ).map(s=>({n:s.n,q:s.nextQ,ch:'App',z:s.l,note:'Pedido nuevo desde la app'})),...TOMORROW];
+ const tm=tomorrow();
  const tabs=`<div class="filt"><button data-act="pt" data-k="hoy" class="${S.pt==='hoy'?'on':''}">Hoy<span>${O.length}</span></button><button data-act="pt" data-k="man" class="${S.pt==='man'?'on':''}">Mañana<span>${tm.length}</span></button></div>`;
- let h=`<div class="kpis k4">${kpi('box','Pedidos de hoy',O.length,`<div class="ks">${S.stops.length} en C03 · ${C01S.length} en C01</div>`)}${kpi('cash','Facturación del día',money(tot),`<div class="ks">${money(O.filter(o=>o.st==='done').reduce((a,o)=>a+ordTot(o.q),0))} ya entregado</div>`)}${kpi('phone','Pedidos por la app',`${Math.round(app/O.length*100)}<small>%</small>`,`<div class="ks">${app} de ${O.length} · el resto por WhatsApp, teléfono o abono</div>`)}${kpi('cal','Para mañana',tm.length,`<div class="ks">Se arman las rutas a las 20:00</div>`)}</div>`;
+ let h=`<div class="kpis k4">${kpi('box','Pedidos de hoy',O.length,`<div class="ks">${S.stops.length} en C03 · ${C01S.length} en C01</div>`)}${kpi('cash','Facturación del día',money(tot),`<div class="ks">${money(O.filter(o=>o.st==='done').reduce((a,o)=>a+ordTot(o.q),0))} ya entregado</div>`)}${kpi('phone','Pedidos por la app',`${Math.round(app/O.length*100)}<small>%</small>`,`<div class="ks">${app} de ${O.length} · el resto por WhatsApp, teléfono o abono</div>`)}${kpi('cal','Para mañana',tm.length,`<div class="ks">${S.newOrders.length?`<b class="up">${S.newOrders.length} ${S.newOrders.length===1?'nuevo':'nuevos'}</b> desde la app · `:''}${S.prog?'recorridos programados':'se programan a las 20:00'}</div>`)}</div>`;
  const body=S.pt==='hoy'?`<div class="tblw"><table><thead><tr><th>N.º</th><th>Cliente</th><th>Productos</th><th>Canal</th><th>Camión</th><th>Franja</th><th>Total</th><th>Pago</th><th>Estado</th></tr></thead><tbody>${O.map(o=>`<tr><td class="n">#${o.nro}</td><td><b>${o.n}</b><div style="color:var(--mut);font-size:11.5px">${o.a}</div></td><td style="font-size:12px">${ordTxt(o.q)}</td><td>${pill(o.ch)}</td><td>${o.tr}</td><td class="t">${o.w}</td><td class="t">${money(ordTot(o.q))}</td><td style="font-size:12px">${o.pay}</td><td><span class="st ${ST[o.st][1]}">${ST[o.st][0]}</span></td></tr>`).join('')}</tbody></table></div>`
-  :`<div class="tblw"><table><thead><tr><th>Cliente</th><th>Zona</th><th>Productos</th><th>Canal</th><th>Total</th><th>Origen</th></tr></thead><tbody>${tm.map(o=>`<tr><td><b>${o.n}</b></td><td>${o.z}</td><td style="font-size:12px">${ordTxt(o.q)}</td><td>${pill(o.ch)}</td><td class="t">${money(ordTot(o.q))}</td><td style="font-size:12px;color:var(--mut)">${o.note||'Pedido programado'}</td></tr>`).join('')}</tbody></table></div>`;
+  :(()=>{const A=tm.filter(o=>o.truck==='C03'),B=tm.filter(o=>o.truck==='C01'),u=L=>fe(L.reduce((x,o)=>{const e=ENVOF(o.q);return{b:x.b+e.b,s:x.s+e.s}},{b:0,s:0}));
+   const card=(c,t,L,z)=>`<div><div class="row"><b><i class="dot" style="background:${c};display:inline-block;margin-right:6px"></i>${t}</b><span class="chip ${S.prog?'c-ok':'c-wn'}">${S.prog?'Programado':'A programar'}</span></div><div class="who">${L.length} entregas en ${z} · ${u(L)}</div><div class="prog"><i style="width:${Math.min(100,L.length/14*100)}%;background:${c}"></i></div></div>`;
+   const pg=`<div class="pgc">${card('#13A3E0','Camión 03 · Marcos',A,'Del Viso')}${card('#7C5CFF','Camión 01 · Julián',B,'Pilar Centro')}<div style="display:flex;flex-direction:column;justify-content:center">${S.prog?`<b>Recorridos listos</b><div class="who">Los pedidos nuevos se suman solos. Los clientes reciben la ventana mañana a las 12:30.</div>`:`<button class="btn b-blue" style="margin:0" data-act="prog">Programar recorridos de mañana</button><div class="who" style="margin-top:6px">Asigna camión, orden y franja a cada pedido.</div>`}</div></div>`;
+   return pg+`<div class="tblw"><table><thead><tr><th>N.º</th><th>Cliente</th><th>Productos</th><th>Franja</th><th>Camión</th><th>Total</th><th>Estado</th></tr></thead><tbody>${tm.map(o=>`<tr class="${o.nuevo?'nx':''}"><td class="n">${o.nro?'#'+o.nro:'—'}</td><td><b>${o.n}</b>${o.nuevo?'<span class="newtag">Nuevo</span>':''}<div style="color:var(--mut);font-size:11.5px">${o.a?o.a+', ':''}${o.z} · ${o.ch}${o.freq==='sem'?' · abono semanal':''}</div></td><td style="font-size:12px">${ordTxt(o.q)}</td><td class="t">${o.fr}</td><td>${o.truck}</td><td class="t">${money(o.tot)}</td><td style="font-size:12px">${S.prog?'<span class="st s-done">Programado</span>':o.nuevo?`<span class="st s-go">Recibido ${o.t}</span>`:`<span style="color:var(--mut)">${o.note||'Pedido confirmado'}</span>`}</td></tr>`).join('')}</tbody></table></div>`})();
  return h+`<section class="panel"><div class="ph"><h4>${S.pt==='hoy'?'Pedidos del martes 1/12':'Pedidos para el miércoles 2/12'}</h4>${tabs}</div>${body}</section>`}
 // clientes
 const EXTRA=[{n:'Club Social Pilar',st:'Tucumán',num:1210,l:'Pilar',ch:'Teléfono',pay:'Cuenta corriente',o:{b20:8,caj:2}},{n:'Mónica Ferraro',st:'Chacabuco',num:880,l:'Pilar',ch:'App',pay:'Mercado Pago',o:{b12:2}},{n:'Escuela N.º 14',st:'Sarmiento',num:1500,l:'Del Viso',ch:'Abono semanal',pay:'Transferencia',o:{b20:6}},{n:'Ricardo Gómez',st:'Los Aromos',num:330,l:'Del Viso',ch:'WhatsApp',pay:'Efectivo',o:{b20:2}}];
@@ -1399,6 +1486,15 @@ function act(el){const a=el.dataset.act,id=isNaN(+el.dataset.id)?el.dataset.id:+
  else if(a==='csel')S.csel=el.dataset.k;
  else if(a==='tog')S.notif[el.dataset.k]=!S.notif[el.dataset.k];
  else if(a==='mod')S.mod=el.dataset.k;
+ else if(a==='npwho')S.np=npNew(id);
+ else if(a==='npq'){const k=el.dataset.k;S.np.q[k]=Math.max(0,Math.min(NMAX[k],(S.np.q[k]||0)+(+el.dataset.d)));if(!S.np.q[k])delete S.np.q[k]}
+ else if(a==='nprep'){const c=byId(S.np.who);S.np.q={...c.q}}
+ else if(a==='npgo'){S.np.step=el.dataset.o;topOfPhone('nUi')}
+ else if(a==='npset')S.np[el.dataset.k]=el.dataset.o;
+ else if(a==='npok'){npConfirm();topOfPhone('nUi')}
+ else if(a==='npnew')S.np=npNew(S.np.who);
+ else if(a==='goped'){S.mode='reparto';S.view=S.rview='central';S.mod='ped';S.pt='man';scrollTo({top:0})}
+ else if(a==='prog')progTomorrow();
  else if(a==='dev'){const s=byId(S.client),k=el.dataset.k;if(s.status==='pend'){s.dev[k]=Math.max(0,Math.min(s.sal[k],s.dev[k]+ +el.dataset.d));if(s.rec)s.rec={...s.dev}}}
  else if(a==='rec'){const s=byId(S.plan[0]),k=el.dataset.k;if(s){if(!s.rec)s.rec={...s.dev};s.rec[k]=Math.max(0,Math.min(s.sal[k],s.rec[k]+ +el.dataset.d))}}
  else if(a==='crep')reschedule(id,el.dataset.o,'central');
@@ -1415,16 +1511,17 @@ function scen(k){
 // ---------- render
 const $=id=>document.getElementById(id);
 function put(id,html){if(S.lastHtml[id]===html)return;S.lastHtml[id]=html;const el=$(id);if(!el)return;const sc=el.scrollTop;el.innerHTML=html;el.scrollTop=sc}
-function render(){const t=hm(S.t);$('clock').firstChild.nodeValue=t;$('cTime').textContent=t;$('dTime').textContent=t;
+function render(){const t=hm(S.t);if($('clock').firstChild.nodeValue!==t)$('clock').firstChild.nodeValue=t;setTxt($('cTime'),t);setTxt($('nTime'),t);setTxt($('dTime'),t);
  const v=S.view;
  if(v==='cliente'){put('cPick',pickUi());put('cUi',clientUi())}
  if(v==='chofer')put('dUi',driverUi());
+ if(v==='pedido'){put('nPick',npPick());put('nUi',newUi());put('nAside',nAside())}
  if(v==='central'){const m=S.mod;
   document.querySelectorAll('#rail button').forEach(b=>b.classList.toggle('on',b.dataset.k===m));
   document.querySelectorAll('.mod').forEach(x=>x.classList.toggle('on',x.id==='m-'+m));
-  $('kTitle').textContent=TITLES[m];document.querySelector('.chd .live').style.display=m==='live'||m==='flo'?'':'none';
+  setTxt($('kTitle'),TITLES[m]);{const lv=document.querySelector('.chd .live'),d=m==='live'||m==='flo'?'':'none';if(lv.style.display!==d)lv.style.display=d}
   put('kSub',m==='live'?'Camión 03 en vivo · Camión 01 en ruta':m==='rep'?'Semana del 25/11 al 1/12':'Actualizado '+t);
-  put('rBadge',S.appr.length?String(S.appr.length):'');
+  put('rBadge',S.appr.length?String(S.appr.length):'');if(m==='ped'&&S.pt==='man')S.seen=S.newOrders.length;put('pBadge',S.newOrders.length>S.seen?String(S.newOrders.length-S.seen):'');
   if(m==='live'){put('kKpi',kpis());put('kAppr',apprUi());put('kTbl',tblUi());put('kFilt',filtUi());put('kFleet',truckCards());put('kNext',nextUi());put('kFeed',feedUi());put('kNextSub',S.plan.length?S.plan.length+(S.plan.length===1?' pendiente':' pendientes'):'')}
   else if(m==='ped')put('m-ped',pedUi());
   else if(m==='cli'){const [a,b,c]=cliUi();put('cliTbl',a);put('cliDet',b);put('cliCnt',c)}
@@ -1432,29 +1529,30 @@ function render(){const t=hm(S.t);$('clock').firstChild.nodeValue=t;$('cTime').t
   else if(m==='env')put('m-env',envUi());
   else if(m==='rep')put('m-rep',repUi());
   else if(m==='cfg')put('m-cfg',cfgUi())}
- $('play').textContent=S.run?'Pausar':'Reanudar';$('auto').textContent='Chofer automático: '+(S.auto?'sí':'no');
+ setTxt($('play'),S.run?'Pausar':'Reanudar');setTxt($('auto'),'Chofer automático: '+(S.auto?'sí':'no'));
  document.querySelectorAll('#speed button').forEach(b=>b.classList.toggle('on',+b.dataset.s===S.speed));
- document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('stage').dataset.v=v;
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));setData($('stage'),'v',v);setData(document.body,'mode',S.mode);document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));
  updMaps()}
 
 // ---------- arranque
-$('rail').insertAdjacentHTML('beforeend',MODS.map(m=>`<button data-act="mod" data-k="${m[0]}"><svg viewBox="0 0 24 24">${m[2]}</svg>${m[1]}${m[0]==='live'?'<em id="rBadge"></em>':''}</button>`).join(''));
+$('rail').insertAdjacentHTML('beforeend',MODS.map(m=>`<button data-act="mod" data-k="${m[0]}"><svg viewBox="0 0 24 24">${m[2]}</svg>${m[1]}${m[0]==='live'?'<em id="rBadge"></em>':m[0]==='ped'?'<em id="pBadge"></em>':''}</button>`).join(''));
 $('m-cli').innerHTML=`<section class="panel"><div class="ph"><h4>Cartera de clientes</h4><div class="trow"><span class="csub" id="cliCnt"></span><label class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cliQ" type="search" placeholder="Buscar por nombre, calle o zona" aria-label="Buscar cliente"></label></div></div></section><div class="g12"><section class="panel"><div class="tblw" id="cliTbl"></div></section><section class="panel"><div class="ph"><h4>Ficha del cliente</h4></div><div id="cliDet"></div></section></div>`;
 $('cliQ').addEventListener('input',e=>{S.cq=e.target.value;render()});
-document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled&&e.button===0){e.preventDefault();act(b)}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled&&e.detail===0)act(b)});
+document.addEventListener('pointerdown',e=>{downMouse=e.pointerType==='mouse';const b=e.target.closest('[data-act]');if(downMouse&&b&&!b.disabled&&e.button===0){e.preventDefault();act(b)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled&&!(downMouse&&e.detail>0))act(b)});
 $('play').onclick=()=>{S.run=!S.run;render()};$('auto').onclick=()=>{S.auto=!S.auto;render()};$('reset').onclick=()=>{init();resetMaps();render()};
 document.querySelectorAll('#speed button').forEach(b=>b.onclick=()=>{S.speed=+b.dataset.s;render()});
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;render()});
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{S.view=S.rview=b.dataset.v;render()});
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;S.view=S.mode==='pedido'?'pedido':S.rview;lastReal=performance.now();render();scrollTo({top:0})});
 document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>scen(b.dataset.sc));
 init();S.run=false;render();
 const ready=()=>{$('load').remove();init();S.run=true;resetMaps();render()};
 Promise.race([loadGeo(),new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),12000))]).then(ready,e=>{console.warn('Rutas reales no disponibles, uso respaldo:',e&&e.message);ready()});
 let acc=0,mapAcc=0;
 function loop(now){const dt=Math.min(.5,(now-lastReal)/1000);lastReal=now;
- if(S.run&&S.phase!=='finished'){let m=dt*S.speed;while(m>0){const s=Math.min(m,.25);step(s);m-=s}
-  acc+=dt;if(acc>.5){acc=0;evalPlan()}render()}
- else if(S.run){mapAcc+=dt;if(mapAcc>1){mapAcc=0;render()}}
+ if(S.run&&S.mode==='reparto'&&S.phase!=='finished'){let m=dt*S.speed;while(m>0){const s=Math.min(m,.25);step(s);m-=s}
+  acc+=dt;if(acc>.5){acc=0;evalPlan()}if(!busy()&&now-lastPaint>120){lastPaint=now;render()}}
+ else if(S.run){mapAcc+=dt;if(mapAcc>1&&!busy()){mapAcc=0;render()}}
  requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 }
